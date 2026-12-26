@@ -1,0 +1,342 @@
+/* assets/css/app.css - Desain Baku Jurnal Typeset */
+:root {
+    --bg-page: #f1f5f9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --primary: #1e3a5f;
+    --primary-hover: #152a46;
+    --accent: #0f766e;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --warn-bg: #fef3c7;
+    --warn-text: #92400e;
+    --err-bg: #fee2e2;
+    --err-text: #991b1b;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-main);
+    background: var(--bg-page);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Navbar */
+.topbar,
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+nav strong {
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    margin-right: 8px;
+}
+
+nav a {
+    color: #e2e8f0;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav span {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+nav span a {
+    color: #fde68a;
+    padding: 2px 6px;
+}
+
+/* Kontainer Utama */
+main {
+    max-width: 1180px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+}
+
+h1 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+h2 {
+    margin: 24px 0 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Ringkasan Statistik Dashboard */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 16px 0 24px;
+}
+
+.kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+}
+
+.kpi-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.kpi-card .value {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+/* Alert & Feedback */
+p[style*="color:green"],
+p[style*="color:red"],
+#doi-feedback:not(:empty) {
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    margin: 12px 0 16px;
+}
+
+p[style*="color:green"] {
+    background: var(--ok-bg);
+    color: var(--ok-text) !important;
+    border-color: #86efac;
+}
+
+p[style*="color:red"] {
+    background: var(--err-bg);
+    color: var(--err-text) !important;
+    border-color: #fca5a5;
+}
+
+/* Form & Fieldset */
+form {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+table form {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+fieldset {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius);
+    padding: 18px 20px !important;
+    margin-bottom: 20px !important;
+}
+
+legend {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 12px;
+    color: var(--primary);
+}
+
+label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text-main);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 7px 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+}
+
+button,
+.btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    padding: 7px 14px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--primary-hover);
+    text-decoration: none;
+}
+
+button[type="button"] {
+    background: var(--bg-surface);
+    color: var(--primary);
+    border-color: var(--border-color);
+}
+
+button[type="button"]:hover {
+    background: var(--bg-subtle);
+}
+
+/* Baris Dinamis Penyusun & Referensi */
+.author-row,
+.ref-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    background: var(--bg-surface);
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.doi-badge {
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: var(--text-muted);
+}
+
+/* Tabel Data */
+table {
+    width: 100%;
+    border-collapse: collapse !important;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th, td {
+    border: 1px solid #e2e8f0 !important;
+    padding: 10px 12px !important;
+    text-align: left;
+    vertical-align: middle;
+}
+
+thead th {
+    background: #e2e8f0;
+    color: var(--text-main);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--bg-subtle);
+}
+
+tbody tr:hover {
+    background: #eef4fa;
+}
+
+/* CKEditor agar selaras dengan tema */
+.ck-editor__main > .ck-editor__editable {
+    min-height: 150px;
+    background: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    nav, main {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media print {
+    nav,
+    form,
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff;
+    }
+    main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+}
